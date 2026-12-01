@@ -1,13 +1,14 @@
-# GoKaart — handoff (current as of 2026-10-13)
+# GoKaart — handoff (current as of 2026-12-01)
 
-Written for whoever picks this repo up after Chris Gousset (GitHub `CEFgoose`) leaves Kaart. Everything here was checked against the code, git history and GitHub on 2026-10-13 unless it says otherwise.
+Written for whoever picks this repo up after Chris Gousset (GitHub `CEFgoose`) leaves Kaart. Everything here was checked against the code, git history and GitHub on 2026-10-13 unless it says otherwise; release history, upstream distance, open work, branches and GitHub admins were re-checked on 2026-12-01. Successors: **Aaron** (`vespax`) and **Keaton** (`keatl`).
 
 ## 1. What it is, and who uses it
 
 - **GoKaart** is Kaart's fork of [Go Map!!](https://github.com/bryceco/GoMap) (Bryce Cogswell's iPhone/iPad OpenStreetMap editor). GitHub: `KaartGroup/GoKaart` (public, a GitHub fork of `bryceco/GoMap`).
 - Used by Kaart field/editing staff on iPads (mostly iPad mini, in vehicles) to edit OSM, name streets and record GPX traces. Distributed **only through TestFlight**, not the public App Store.
 - **Status: frozen.** On 2026-08-19 it was forked into **`KaartGroup/maprizon-mobile`** (private), which is where all active iOS work now happens (Maprizon camera + GoKaart editor in one app). GoKaart stays as the shipping fallback until Maprizon Mobile replaces it on devices. Do not build new Maprizon features here.
-- Last release: **GoKaart 4.5.0, build 4315** (commit `d84f87704`, 2026-05-08). Nothing has shipped since; the two later commits are a secret removal and a README banner.
+- Last release: **GoKaart 4.5.0, build 4315** (commit `d84f87704`, 2026-05-08). No release has been committed since; the later commits are a secret removal, a README banner and this handoff.
+- **The fallback has probably lapsed.** Apple makes a TestFlight build [unavailable to testers after 90 days](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/). If 4315 was uploaded around 2026-05-08 and nothing newer was uploaded, testers lost it around early August 2026. Check App Store Connect; if GoKaart is still needed as a fallback, archive and upload a new build (higher build number, section 4).
 
 ## 2. Architecture
 
@@ -43,22 +44,22 @@ Upstream layout is described in `README.md` (`src/iOS` = UI, `src/Shared` = map/
 
 ## 5. Upstream (bryceco/GoMap) sync
 
-- Remote `upstream` = `https://github.com/bryceco/GoMap.git`. Last merged 2026-01-15 (`5de2c9a32`). As of 2026-10-13 upstream is **666 commits ahead**; Kaart is 38 commits ahead of upstream.
+- Remote `upstream` = `https://github.com/bryceco/GoMap.git`. Last merged 2026-01-15 (`5de2c9a32`). As of 2026-12-01 upstream is **754 commits ahead**; Kaart is 40 commits ahead of upstream.
 - **Policy (recorded on Trello, 2026-08-19): no bulk merges.** A previous bulk merge broke the app and cost a month; a 2026-08 test merge produced 17 conflicted files, 11 hunks in `MapView.swift` alone. If something from upstream is needed: triage read-only, agree a shortlist, hand-apply one change at a time. Nothing upstream is required for the current build.
 - Since GoKaart is frozen, any upstream work now belongs in `maprizon-mobile`.
 
 ## 6. What is in flight
 
-**Open PRs on `KaartGroup/GoKaart`:** none. (Careful: plain `gh pr list` in a clone with the `upstream` remote can list *bryceco/GoMap*'s PRs. Use `-R KaartGroup/GoKaart`.)
+**Open PRs on `KaartGroup/GoKaart`:** none (2026-12-01). (Careful: plain `gh pr list` in a clone with the `upstream` remote can list *bryceco/GoMap*'s PRs. Use `-R KaartGroup/GoKaart`.)
 
 **Open GitHub issues:** #35–#40 (point/markup waypoints, GPX/GeoJSON colours, GPX delete crash, custom paint styles, low-class roads vanishing when zoomed out, Overpass-only loading). None has been worked since 2025.
 
 **Branches:**
-- Local in Chris's clone: `feature/disable-poole-tiles` — **already shipped** (contained in `master`). `docs/not-maprizon-mobile` — merged as PR #41. Nothing local is unshipped. (The clone also has two uncommitted planning notes, `.claude/binoculars-corner-plan.md` and `.claude/maprizon-mobile-plan.md`; the Maprizon plan lives on in the maprizon-mobile repo.)
+- Local in Chris's clone: `feature/disable-poole-tiles` — **already shipped** (contained in `master`). `docs/not-maprizon-mobile` — merged as PR #41. No local branch holds unshipped work. (The clone also has two uncommitted planning notes, `.claude/binoculars-corner-plan.md` and `.claude/maprizon-mobile-plan.md`, a local edit to `.claude/settings.local.json`, and one stash from 2025-07-23 holding a never-committed `CLAUDE.md` guide to the codebase. None of these is in this repository; `maprizon-mobile` has its own `.claude/maprizon-mobile-plan.md`.)
 - Remote `35-ability-to-add-a-pointmarkup-not-for-osm-purposes-but-traveler-usefullness` (Devin Markley, Jan 2025): 6 commits **not on master** — waypoint markers with types, saved into and shared with GPX files (issue #35). Never merged; would need rebasing onto 2026 code.
 - Remote `GoMap-Merge`: fully contained in master; nothing to do.
 
-**Trello board "GoKaart"** (id `64fa5713b3e661b84b12e997`, read 2026-10-13):
+**Trello board "GoKaart"** (id `64fa5713b3e661b84b12e997`, read 2026-10-13; open cards unchanged on 2026-12-01):
 - *Blocked / Waiting:* "Maprizon Mobile v0 — needs test org, device, and Auth0 client type" (2026-08-19). Partly stale: the `maprizon-mobile` GitHub repo now exists, and the client secret has since been removed (section 2). The other items — a Maprizon test org, a physical test device, the Auth0 client type, and the open decisions about `facing`, binding sessions to trips, and the timelapse preset — belong to maprizon-mobile.
 - *In Progress:* "Maprizon Mobile — v0" (the maprizon-mobile work; see that repo). Two GPS bugs moved from the TM4 board: GPX traces stop recording when GoKaart is backgrounded or another app is in front. Fixes for background GPX recording were committed in March 2026 (`f06e22a1c`, `124464fef`, `1e8dc3eba`) and shipped in 4.4.0/4.5.0, but the cards were never confirmed closed by a field test.
 - *Needs Testing:* "Power Naming Mode" — the code is on master and shipped. Its device test checklist is still unticked.
@@ -69,7 +70,7 @@ Upstream layout is described in `README.md` (`src/iOS` = UI, `src/Shared` = map/
 
 No secret values are in this document.
 
-- **GitHub** `KaartGroup` org: admin or write on `GoKaart` and `maprizon-mobile`. Chris's account is `CEFgoose`. ACCESS TRANSFER NEEDED for any repo where he is the only admin.
+- **GitHub** `KaartGroup` org: admin or write on `GoKaart` and `maprizon-mobile`. Chris's account is `CEFgoose`. ACCESS TRANSFER NEEDED for any repo where he is the only admin (on 2026-12-01 both `GoKaart` and `maprizon-mobile` had `vespax` as an admin).
 - **Apple Developer / App Store Connect**, team `2STHX823T6`: App Manager or Admin to archive, upload and manage TestFlight testers for `com.kaartgroup.GoKaart`. ACCESS TRANSFER NEEDED if Chris's Apple ID is the Account Holder, or the only person who manages testers or signing certificates.
 - **Auth0** tenant `dev-p6r3cciondp4has2.us.auth0.com` (shared with Maprizon): confirm that the client secret leaked in GoKaart's git history was rotated after 2026-09-03. **Not verified.** A native app should get its own public (Token Endpoint Auth Method = None) client.
 - **Trello** "GoKaart" board: board admin. ACCESS TRANSFER NEEDED if Chris is the only admin. Chris's Claude Code automation (skills `gokaart-daily-briefing`, `gokaart-trello-monitor` in his `~/.claude/skills`) used his personal Trello API token. It is not in this repo and does not transfer.
@@ -77,6 +78,6 @@ No secret values are in this document.
 
 ## 8. Could not be verified from the repo
 
-- Whether TestFlight still serves build 4315 to testers, and who the testers are.
+- Whether any GoKaart build is currently available in TestFlight (see section 1), and who the testers are.
 - Whether the Auth0 secret was actually rotated, and whether `viewer.kaart.com` still accepts still-image uploads from this client.
 - Who holds the Apple Developer Account Holder role.
